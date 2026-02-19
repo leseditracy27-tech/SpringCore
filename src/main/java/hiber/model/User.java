@@ -14,11 +14,11 @@ public class User {
    private String lastName;
    private String email;
 
-   @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
-   @JoinColumn(name = "car_id")
-   private Car car;
+    @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.EAGER, optional = false)
+    @JoinColumn(name = "car_id", nullable = false)
+    private Car car;
 
-   public User() {}
+    public User() {}
 
    public User(String firstName, String lastName, String email, Car car) {
       this.firstName = firstName;
